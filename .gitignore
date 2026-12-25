@@ -51,3 +51,23 @@ career-prep/
 *.key
 *.p12
 *.pfx
+
+# Repository backups and local database sidecars
+*.bundle
+*.dump
+*.backup.zip
+*.backup.tar
+*.backup.tar.gz
+*.bak.zip
+*.bak.tar.gz
+backups/
+backup/
+private-career/
+session-logs/
+chat-logs/
+*.duckdb*
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-journal

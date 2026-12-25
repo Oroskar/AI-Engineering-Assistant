@@ -15,7 +15,10 @@ patterns = [
     r"(^|/)(\.claude|\.codex|\.obsidian|\.scratch|private|private-notes|career-prep)/",
     r"(^|/)(INTERVIEW[^/]*|CAREER_DRAFTS[^/]*|PROFILE_DESCRIPTION)\.md$",
     r"(^|/)\.env(?:\..*)?$",
-    r"\.(?:db|sqlite|sqlite3|pem|key|p12|pfx|bak|backup|session\.jsonl)$",
+    r"\.(?:db|sqlite|sqlite3|duckdb)(?:-(?:wal|shm|journal))?$",
+    r"\.(?:pem|key|p12|pfx|bak|backup|bundle|dump|session\.jsonl)$",
+    r"(^|/)(?:backups?|private[-_]career|session[-_]logs|chat[-_]logs)/",
+    r"\.(?:backup|bak)\.(?:zip|tar(?:\.gz)?|gz|7z)$",
 ]
 blocked = [
     p
