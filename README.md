@@ -71,7 +71,7 @@ Error counts and event ordering are calculated directly from the parsed data rat
 ### 1. Clone the repository
 
 ```bash
-ggit clone https://github.com/Oroskar/AI-Engineering-Assistant.git
+git clone https://github.com/Oroskar/AI-Engineering-Assistant.git
 cd AI-Engineering-Assistant
 ```
 
@@ -131,7 +131,7 @@ The project was evaluated using synthetic log examples, classification regressio
 | Advanced agent scenarios | 3 | 3 |
 | **Total** | **43** | **43** |
 
-All 43 checks passed in the latest reported evaluation run.
+These are previously reported results, not a fresh execution of all evaluation scripts. Some scripts require a running Ollama service and downloaded models.
 
 These results describe the specific test sets used. They do not establish production accuracy or generalization to arbitrary real-world logs.
 
@@ -181,3 +181,17 @@ Local portfolio prototype. Core dashboard, error classification, documentation r
 
 ### Evidence-Aware AI Analysis
 ![Evidence-Aware Analysis](screenshots/03-evidence-aware-analysis.png)
+
+## Validation and development
+
+Run the deterministic parser suite from the repository root:
+
+```bash
+python -m unittest test_log_parser test_log_parser_edge_cases
+```
+
+The other `test_*.py` files are evaluation scripts rather than a uniform pytest suite. Run them individually after setting up Ollama; review their printed pass/fail totals. Live model results depend on the installed models and runtime. Do not interpret a successful process exit alone as a passing evaluation.
+
+The sample logs are demonstration fixtures. Uploaded logs and exported analyses can contain credentials or personal information: keep them local and review exports before sharing. AI-assisted development and model output require human review; the documented limitations apply to all demonstrations.
+
+Audit validation on 25 December 2026: the parser unit suite passed 14/14; live local Ollama classification regression passed 10/10, unseen synthetic classification passed 12/12, and agent tool selection passed 4/4. The advanced script exercised three guardrail scenarios and printed the expected responses; it does not contain automated assertions. These fixture results do not establish accuracy on arbitrary production logs.

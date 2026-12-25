@@ -24,3 +24,30 @@ analysis_results.json
 # Generated analysis and evaluation reports
 *results*.json
 /realistic.log
+
+# Private working material and credentials
+.env
+.env.*
+!.env.example
+.claude/
+.codex/
+.obsidian/
+.scratch/
+private/
+private-notes/
+career-prep/
+**/INTERVIEW*.md
+**/CAREER_DRAFTS*.md
+**/PROFILE_DESCRIPTION.md
+*.session.jsonl
+*.bak
+*.backup
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.pem
+*.key
+*.p12
+*.pfx

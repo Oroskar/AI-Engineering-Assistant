@@ -1,0 +1,13 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: publishing-paths
+        name: Check private publishing paths
+        entry: python3 scripts/check_publication.py --staged
+        language: system
+        pass_filenames: false
+        always_run: true
